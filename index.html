@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gasyukt｜英単語トレーニング</title>
+<meta name="theme-color" content="#152957">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="touch.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="deck.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><a href="#practice" class="brand"><img width="33" height="33" src="icon.svg" alt="">Gasyukt</a>
+<nav><a href="#practice">演習</a><a href="#book">単語帳</a><a href="#record">記録</a></nav></header>
+<main>
+<output id="warning"></output>
+<section id="practice">
+<div class="hero">
+<div><span class="cap">今日の英単語</span><h1 id="headline">語形まで、思い出す。</h1>
+<p id="summary"></p></div>
+<svg aria-hidden="true" width="138" height="122" viewBox="0 0 144 126">
+<g transform="rotate(17 74 70)"><rect x="52" y="10" rx="9" width="77" height="97" fill="#94aefe"/><rect x="59" y="16" rx="6" width="64" height="85" fill="none" stroke="#d2dffe"/></g>
+<g transform="rotate(-11 68 62)"><rect x="18" y="14" rx="9" width="79" height="98" fill="#fff"/><path d="M32 89h49M32 97h29" stroke="#a5b8e0" stroke-width="4" stroke-linecap="round"/><text x="32" y="68" font-family="Georgia,serif" font-size="38" font-weight="bold" fill="#162c5c">Aa</text></g>
+<circle cx="111" cy="92" r="21" fill="#ceff85"/><path d="M101 92l7 7 13-15" fill="none" stroke="#172e54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+<div class="card" id="setup"><h2>出題設定</h2>
+<div class="grid"><label>出題範囲<select id="pool"><option value="all">全ての単語</option><option value="due">復習期限・前回の誤答</option><option value="star">お気に入り</option><option value="new">未学習</option></select></label>
+<label>問題数<select id="size"><option value="5">5問</option><option selected value="10">10問</option><option value="24">24問</option><option value="999">全問</option></select></label></div>
+<p class="label">練習方法</p>
+<div id="modes"><button data-type="type" aria-pressed="true">綴り</button><button data-type="choice" aria-pressed="false">意味の4択</button><button data-type="hear" aria-pressed="false">聞き取り</button></div>
+<p id="how" class="sub"></p><button class="go" id="start">練習を始める</button>
+<button hidden id="resume">途中から再開</button>
+</div>
+<div hidden class="card" id="quiz" aria-live="polite"></div>
+<div class="ribbon" id="pair"></div>
+</section>
+<section id="book" hidden><h1>単語帳</h1>
+<div class="grid"><input id="find" type="search" placeholder="英語・日本語・用法" aria-label="単語を検索"><select id="filter" aria-label="絞り込み"><option value="all">全て</option><option value="star">お気に入り</option><option value="due">復習期限</option><option value="new">未学習</option></select></div>
+<p id="count" class="sub"></p><div id="list"></div></section>
+<section id="record" hidden><h1>学習記録</h1><div class="card" id="numbers"></div>
+<div class="card"><h2>学習データを移す</h2>
+<p>進捗とお気に入りはこのブラウザ内に保存します。端末やブラウザを変える前にバックアップしてください。</p>
+<button id="export">書き出す</button> <label class="button">読み込む<input id="import" type="file" hidden accept=".json"></label><p class="sub" id="status"></p></div>
+<div class="card"><h2>復習の仕組み</h2>
+<p>間違えた語はその場で出し直せます。連続正解で翌日・3日後・7日後・14日後・30日後に再登場。日付は日本時間です。</p>
+<p>英語の読み上げは端末の音声機能を使用します。発音表記は見出し語の代表例です。自作例文と覚え方は、各カードの英英辞典と併用してください。</p><small id="offline"></small></div></section>
+<noscript>このアプリの練習機能にはJavaScriptが必要です。</noscript>
+</main></body></html>
